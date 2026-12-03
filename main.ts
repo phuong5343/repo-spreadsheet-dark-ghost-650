@@ -47,7 +47,7 @@ if(f=='YEAR'||f=='MONTH'||f=='DAY')return`YM('${f[0]}',${a.join(',')})`;
 let z={SUM:['SU',-1],AVERAGE:['AV',-1],MIN:['MN',-1],MAX:['MX',-1],COUNT:['CN',-1],CONCAT:['CC',-1],VLOOKUP:['VK',1],INDEX:['IX',0],MATCH:['MH',1],LEN:['LN'],DATE:['DT']}[f];if(!z)return`E('NAME?')`;
 a=a.map((x,i)=>(z[1]<0||z[1]==i)&&x.startsWith('C(')?`({r:'${x.slice(3,-2)}'})`:x);
 return z[1]<0?`AG('${z[0]}',[${a.join(',')}])`:`${z[0]}(${a.join(',')})`}
-function ON(r){let s=[...GR[r]],v=new Set(s);while(s.length){let x=s.pop();if(x==r)return true;for(let y of GR[x]||[])if(!v.has(y)){v.add(y);s.push(y)}}return false}
+function ON(r){let s=[...GR[r]],v=new Set(s);while(s.length){let x=s.pop();if(x==r)return true;for(let y of GR[x]||[])!v.has(y)&&v.add(y)&&s.push(y)}return false}
 function FV(v){return v==null?0:typeof v=='number'?v:typeof v=='string'?JSON.stringify(v):typeof v=='boolean'?v?'TRUE':'FALSE':'#'+v.e}
 for(let d of f.readdirSync(I)){let W=f.readFileSync(I+'/'+d+'/workbook.txt','utf8').split('\n');VS={},FM={},CF={};let F=[];
 for(let l of W){let[r,s]=l.split('\t');if(s==null)continue;
